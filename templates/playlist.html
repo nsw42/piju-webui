@@ -4,6 +4,18 @@
 
 {% block content %}
 <div class="w-100 row">
+    <div class="col-3">
+        {% set mosaic_size = 3 if playlist.artwork_links | length >= 9 else 2 %}
+        {% if playlist.artwork_links | length >= 4 %}
+        <div class="row g-0 my-2">
+            {% for artwork_link in playlist.artwork_links[:mosaic_size * mosaic_size] %}
+            <div class="col-{{12 // mosaic_size}}"><img src="{{server}}{{artwork_link}}" class="img-fluid w-100" style="aspect-ratio: 1; object-fit: cover"></div>
+            {% endfor %}
+        </div>
+        {% elif playlist.artwork_links %}
+        <img src="{{server}}{{playlist.artwork_links[0]}}" class="img-fluid my-2">
+        {% endif %}
+    </div>
     <div class="col align-middle my-auto">
         <div class="position-relative" id="link-container">
             <button type="button" class="stretched-link btn btn-link" onclick='playPlaylist("{{playlist.id}}", "{{playlist.tracks[0].id}}", 0)'></button>

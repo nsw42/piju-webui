@@ -6,7 +6,7 @@ Album = namedtuple('Album',
                    'id, artist, title, year, artwork_link, is_compilation, genre, numberdisks, tracks')
 Artist = namedtuple('Artist', 'name, albums')
 DisplayGenre = namedtuple('DisplayGenre', 'id, name, icon, view_style')
-Playlist = namedtuple('Playlist', 'id, server_link, title, tracks')
+Playlist = namedtuple('Playlist', 'id, server_link, title, tracks, artwork_links')
 PlaylistSummary = namedtuple('PlaylistSummary', 'id, server_link, title')
 RadioStation = namedtuple('RadioStation', 'id, server_link, name, artwork')
 Track = namedtuple('Track', 'id, artist, title, disknumber, tracknumber')
@@ -81,4 +81,7 @@ def playlist_from_json(playlist_json) -> Playlist:
     return Playlist(id=id_from_link(link),
                     server_link=link,
                     title=playlist_json['title'],
-                    tracks=track_list_from_json(playlist_json['tracks']))
+                    tracks=track_list_from_json(playlist_json['tracks']),
+                    # Distinct artwork, in playlist order, for the playlist page's mosaic
+                    artwork_links=list(dict.fromkeys(t['artwork'] for t in playlist_json['tracks']
+                                                     if t.get('artwork')))[:9])
