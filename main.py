@@ -267,7 +267,9 @@ def play_radio(station_id):
 @app.route("/playlists")
 def playlists():
     return render_template('playlists.html', **get_default_template_args(),
-                           playlists=sorted(fetch_playlist_summaries(), key=lambda p: p.title))
+                           playlists=sorted((playlist_from_json(playlist_json)
+                                             for playlist_json in fetch_server_json('playlists?tracks=all')),
+                                            key=lambda p: p.title))
 
 
 @app.route("/playlists/<playlist_id>")
