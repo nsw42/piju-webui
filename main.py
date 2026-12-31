@@ -111,17 +111,21 @@ def root():
                            has_radio=len(fetch_radio_stations()) > 0)
 
 
+def get_version_template_args():
+    try:
+        response = requests.get(f"{app.server}/", timeout=TIMEOUT_QUICK_ACTION)
+        server_version = response.json().get('ServerVersion') if response.ok else None
+    except requests.RequestException:
+        server_version = None
+    return {'server_version': server_version or "unknown",
+            'ui_version': app.version}
+
+
 @app.route("/admin/")
 def get_admin_page():
-    response = requests.get(f"{app.server}/", timeout=TIMEOUT_QUICK_ACTION)
-    if response.ok:
-        server_version = response.json().get('ServerVersion')
-    else:
-        server_version = None
     return render_template('admin.html',
                            **get_default_template_args(),
-                           server_version=server_version or "unknown",
-                           ui_version=app.version)
+                           **get_version_template_args())
 
 
 def update_server():
@@ -165,6 +169,7 @@ def check_for_updates():
             result_message = 'WebUI updates found. Restarting.'
         redirect_to_front_screen = True
     return render_template('admin.html', **get_default_template_args(),
+                           **get_version_template_args(),
                            check_for_updates_result=f"{server_result_message}. {result_message}",
                            redirect_to_front_screen=redirect_to_front_screen)
 
