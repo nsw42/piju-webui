@@ -1,0 +1,14 @@
+{% set header_links=[("/", "PiJu"), ("", "Not found")] %}
+{% set title="PiJu: Not found" %}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row row-cols-1 text-center my-5">
+    <div class="col my-3">
+        <p class="display-6">That page doesn't exist</p>
+    </div>
+    <div class="col mt-5">
+        <a href="/">Back to the front page</a>
+    </div>
+</div>
+{% endblock %}

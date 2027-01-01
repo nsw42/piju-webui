@@ -69,6 +69,11 @@ def request_timeout(_):
     abort(504, "Unable to get a response from the server")
 
 
+@app.errorhandler(HTTPStatus.NOT_FOUND)
+def not_found(_):
+    return render_template('404.html', **get_default_template_args()), HTTPStatus.NOT_FOUND
+
+
 def fetch_server_json(url_suffix, timeout=TIMEOUT_LONG_REQUEST):
     """
     Fetch the given path from piju-server, returning the decoded json response.
